@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | ApexPlanet Digital Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Apex<span>Planet</span></div>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="weather.html">Weather App</a></li>
+                <li><a href="todo.html">Todo App</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-wrapper">
+            <form class="contact-form" id="consultation-form">
+                <div class="form-group"><label for="username">Your Full Name</label><input type="text" id="username" required placeholder="John Doe"><small class="error-msg" id="name-error"></small></div>
+                <div class="form-group"><label for="useremail">Email Address</label><input type="email" id="useremail" required placeholder="name@domain.com"><small class="error-msg" id="email-error"></small></div>
+                <div class="form-group"><label for="userphone">Phone Number</label><input type="tel" id="userphone" required placeholder="10 Digit Phone Number"><small class="error-msg" id="phone-error"></small></div>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+            <div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.398072049077!2d85.12268427593685!3d25.65812971253457!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed57f023ea93cb%3A0x6bda19a9f5d6f1a8!2sPatna%2C%20Bihar!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        </div>
+    </main>
+    <button id="back-to-top" title="Go to top">⮝</button>
+    <footer><p>© 2026 ApexPlanet Software Pvt. Ltd. All Rights Reserved.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>

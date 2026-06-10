@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App | ApexPlanet Digital Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Apex<span>Planet</span></div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="weather.html" class="active">Weather App</a></li>
+                <li><a href="todo.html">Todo App</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Real-Time Weather Monitor</h2>
+        
+        <div class="weather-box">
+            <div class="search-bar">
+                <input type="text" id="city-input" placeholder="Enter city name (e.g., Delhi, Mumbai)...">
+                <button id="search-btn" class="btn">Search</button>
+            </div>
+
+            <p id="weather-error" class="error-msg" style="text-align: center; margin-bottom: 1rem; font-size: 1rem;"></p>
+
+            <div id="weather-details" class="weather-details" style="display: none;">
+                <h3 id="city-name">City Name</h3>
+                <img id="weather-icon" src="" alt="Weather Condition">
+                <h2 id="temperature">--°C</h2>
+                <p id="weather-desc">Condition</p>
+                
+                <div class="weather-meta">
+                    <div>
+                        <span class="meta-label">Humidity:</span>
+                        <span id="humidity">--%</span>
+                    </div>
+                    <div>
+                        <span class="meta-label">Wind Speed:</span>
+                        <span id="wind-speed">-- km/h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <button id="back-to-top" title="Go to top">⮝</button>
+
+    <footer>
+        <p>© 2026 ApexPlanet Software Pvt. Ltd. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

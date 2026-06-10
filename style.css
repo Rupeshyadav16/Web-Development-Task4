@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-color: #0d9488;    
+    --secondary-color: #0f172a;  
+    --light-bg: #f8fafc;         
+    --text-color: #334155;       
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --light-bg: #0f172a;    
+    --text-color: #f8fafc;  
+    --white: #1e293b;       
+}
+
+body.dark-mode .card,
+body.dark-mode .contact-form,
+body.dark-mode .modal,
+body.dark-mode .weather-box,
+body.dark-mode .todo-box,
+body.dark-mode .todo-list li {
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .nav-links {
+    background-color: var(--secondary-color);
+}
+
+/* Header & Nav */
+header {
+    background-color: var(--secondary-color);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo { color: var(--white); font-size: 1.5rem; font-weight: bold; }
+.logo span { color: var(--primary-color); }
+.nav-links { list-style: none; display: flex; align-items: center; gap: 1.5rem; }
+.nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary-color); }
+
+.theme-btn {
+    background: transparent; color: #cbd5e1; border: 1px solid #cbd5e1;
+    padding: 0.4rem 1rem; border-radius: 20px; cursor: pointer; transition: all 0.3s ease;
+}
+.theme-btn:hover { background: var(--primary-color); border-color: var(--primary-color); color: white; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 25px; height: 3px; background-color: var(--white); transition: 0.3s; }
+
+/* Structural Components */
+.container { max-width: 1200px; margin: 0 auto; padding: 4rem 5%; width: 100%; }
+.section-title { text-align: center; font-size: 2.2rem; margin-bottom: 3rem; position: relative; color: var(--text-color); }
+.section-title::after { content: ''; display: block; width: 60px; height: 4px; background-color: var(--primary-color); margin: 10px auto 0; border-radius: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+
+.card {
+    background: var(--white); padding: 2.5rem 2rem; border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); text-align: center; transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+.card h3 { margin: 1rem 0; font-size: 2.5rem; color: var(--primary-color); }
+
+.btn {
+    display: inline-block; background-color: var(--primary-color); color: white;
+    padding: 0.75rem 2rem; text-decoration: none; border-radius: 5px; font-weight: bold; border: none; cursor: pointer;
+}
+.btn:hover { background-color: #0f766e; }
+
+/* Image Slider Component */
+.slider-container { position: relative; max-width: 100%; height: 400px; overflow: hidden; background-color: #020617; }
+.slider { display: flex; width: 100%; height: 100%; }
+.slide { min-width: 100%; height: 100%; position: relative; display: none; }
+.slide.active { display: block; }
+.slide img { width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+.slide-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: white; width: 80%; text-shadow: 2px 2px 8px rgba(0,0,0,0.8); }
+.slide-content h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+.slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 1rem; cursor: pointer; font-size: 1.5rem; z-index: 10; border-radius: 4px; }
+.prev { left: 20px; } .next { right: 20px; }
+
+/* Contact Page Form & Map elements */
+.contact-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem; }
+.contact-form { background: var(--white); padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+.form-group { margin-bottom: 1.2rem; text-align: left; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 1rem; background-color: transparent; color: var(--text-color); }
+.error-msg { color: #ef4444; font-size: 0.8rem; display: block; margin-top: 0.25rem; font-weight: 500; }
+.map-container iframe { width: 100%; height: 100%; min-height: 350px; border: 0; border-radius: 8px; }
+
+/* Modal Window Layout Container elements */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal { background: var(--white); padding: 2.5rem; border-radius: 8px; max-width: 500px; width: 90%; position: relative; }
+.close-modal { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: var(--text-color); }
+
+/* ==========================================================================
+   TASK 3 ADDITIONS: WEATHER & TODO APPS CUSTOM STYLING LAYOUT
+   ========================================================================== */
+.weather-box, .todo-box {
+    background: var(--white); max-width: 600px; margin: 0 auto;
+    padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar, .todo-input-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.search-bar input, .todo-input-row input { flex: 1; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 1rem; background-color: transparent; color: var(--text-color); }
+
+.weather-details { text-align: center; margin-top: 1.5rem; }
+.weather-details h3 { font-size: 1.6rem; color: var(--text-color); }
+.weather-details img { width: 100px; height: 100px; }
+.weather-details h2 { font-size: 3rem; color: var(--primary-color); margin: 0.5rem 0; }
+
+.weather-meta { display: flex; justify-content: space-around; margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 1.5rem; }
+.meta-label { font-weight: bold; margin-right: 0.5rem; }
+
+/* Todo Layout Styling Framework nodes */
+.todo-filters { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+.filter-btn { background: transparent; border: 1px solid #cbd5e1; color: var(--text-color); padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+.todo-list { list-style: none; }
+.todo-list li {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 1rem; background: var(--light-bg); border-radius: 4px; margin-bottom: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: all 0.2s;
+}
+.todo-list li.completed span { text-decoration: line-through; opacity: 0.5; }
+
+.todo-actions { display: flex; gap: 0.5rem; }
+.action-btn { border: none; padding: 0.3rem 0.6rem; border-radius: 3px; cursor: pointer; font-size: 0.9rem; color: white; }
+.complete-btn { background-color: #22c55e; }
+.delete-btn { background-color: #ef4444; }
+
+/* Back To Top & Footer */
+#back-to-top { position: fixed; bottom: 30px; right: 30px; background-color: var(--primary-color); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: none; font-size: 1.5rem; z-index: 99; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+footer { background-color: var(--secondary-color); color: #94a3b8; text-align: center; padding: 2rem 5%; margin-top: auto; width: 100%; }
+
+@media (max-width: 768px) {
+    .hamburger { display: flex; }
+    .nav-links { display: none; flex-direction: column; width: 100%; position: absolute; top: 64px; left: 0; background-color: var(--secondary-color); padding: 2rem; gap: 1.5rem; }
+    .nav-links.active { display: flex; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .search-bar, .todo-input-row { flex-direction: column; }
+}

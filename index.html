@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | ApexPlanet Digital Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Apex<span>Planet</span></div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="weather.html">Weather App</a></li>
+                <li><a href="todo.html">Todo App</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="slider-container">
+        <div class="slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&h=400&q=80" alt="Slide 1">
+                <div class="slide-content"><h1>Welcome to ApexPlanet</h1><p>Driving Innovation Forward</p></div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&h=400&q=80" alt="Slide 2">
+                <div class="slide-content"><h1>Web & App Development</h1><p>Tailored For Your Business Needs</p></div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&h=400&q=80" alt="Slide 3">
+                <div class="slide-content"><h1>Nurturing Tech Talent</h1><p>Comprehensive Internship Programs</p></div>
+            </div>
+        </div>
+        <button class="slider-btn prev" id="prev-slide">❮</button>
+        <button class="slider-btn next" id="next-slide">❯</button>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Our Milestone Achievements</h2>
+        <div class="grid" id="counter-section">
+            <div class="card">
+                <h3 class="counter" data-target="150">0</h3>
+                <p>Projects Delivered</p>
+            </div>
+            <div class="card">
+                <h3 class="counter" data-target="99">0</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="card">
+                <h3 class="counter" data-target="500">0</h3>
+                <p>Interns Trained</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <button id="open-modal-btn" class="btn">Claim Free Consultation</button>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <span class="close-modal" id="close-modal-btn">×</span>
+            <h3>Get Free Mentorship & Consultation</h3>
+            <p>Fill out the form below, and our senior engineers will get back to you within 24 hours.</p>
+            <form id="consultation-form">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Full Name" required>
+                    <small class="error-msg" id="name-error"></small>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="useremail" placeholder="Email Address" required>
+                    <small class="error-msg" id="email-error"></small>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="userphone" placeholder="Phone Number (10 Digits)" required>
+                    <small class="error-msg" id="phone-error"></small>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <button id="back-to-top" title="Go to top">⮝</button>
+
+    <footer>
+        <p>© 2026 ApexPlanet Software Pvt. Ltd. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
